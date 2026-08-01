@@ -5,6 +5,38 @@
  * ─────────────────────────────────────────────────────────────
  */
 
+export type Concept = "midnight" | "stamp"
+
+/**
+ * DEPLOY SHAPE
+ * ------------
+ * `basePath` can only hold one prefix per build, so each concept ships as
+ * its own Netlify site off this one repo, distinguished by two build-time
+ * env vars set in the Netlify UI:
+ *
+ *   site 1  NEXT_PUBLIC_BASE_PATH=/southernbbqboys1  NEXT_PUBLIC_CONCEPT=midnight
+ *   site 2  NEXT_PUBLIC_BASE_PATH=/southernbbqboys2  NEXT_PUBLIC_CONCEPT=stamp
+ *
+ * dubcee.com proxies each prefix through to the matching site, so they
+ * resolve at dubcee.com/southernbbqboys1 and /southernbbqboys2.
+ *
+ * With neither var set (local dev) `/` shows the concept picker instead and
+ * both concepts stay reachable at their named routes.
+ */
+export const activeConcept =
+  (process.env.NEXT_PUBLIC_CONCEPT as Concept | undefined) || null
+
+/** Canonical public address of each concept, used for cross-links. */
+export const conceptUrls: Record<Concept, string> = {
+  midnight: "https://dubcee.com/southernbbqboys1",
+  stamp: "https://dubcee.com/southernbbqboys2",
+}
+
+export const conceptNames: Record<Concept, string> = {
+  midnight: "Midnight Pit",
+  stamp: "Stamp & Stencil",
+}
+
 export const business = {
   name: "Southern Barbecue Boys",
   tagline: "Whole-hog and full-service barbecue catering across the Tampa Bay area.",

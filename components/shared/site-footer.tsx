@@ -1,11 +1,19 @@
 import Image from "next/image"
 import Link from "next/link"
 
-import { business, footerColumns } from "@/lib/site-config"
+import {
+  activeConcept,
+  business,
+  conceptNames,
+  conceptUrls,
+  footerColumns,
+  type Concept,
+} from "@/lib/site-config"
 import { cn } from "@/lib/utils"
 
-export function SiteFooter({ concept }: { concept: "midnight" | "stamp" }) {
+export function SiteFooter({ concept }: { concept: Concept }) {
   const isDark = concept === "midnight"
+  const other: Concept = concept === "midnight" ? "stamp" : "midnight"
 
   return (
     <footer
@@ -91,10 +99,32 @@ export function SiteFooter({ concept }: { concept: "midnight" | "stamp" }) {
 
         <div className="flex flex-wrap justify-between gap-3 pt-6 font-mono text-[10px] tracking-[0.2em] uppercase text-muted-foreground">
           <span>© 2026 {business.name}</span>
-          <Link href="/" className="transition-colors hover:text-red-hot">
-            Switch concept
-          </Link>
-          <span>Site by Dubcee Tech Group</span>
+          {/* Deployed, each concept is its own site, so point at the sibling's
+              public URL. Locally there is no env var and `/` is the picker. */}
+          {activeConcept ? (
+            <a
+              href={conceptUrls[other]}
+              className="transition-colors hover:text-red-hot"
+            >
+              View {conceptNames[other]}
+            </a>
+          ) : (
+            <Link href="/" className="transition-colors hover:text-red-hot">
+              Switch concept
+            </Link>
+          )}
+        </div>
+
+        <div className="pt-4 text-center font-mono text-[10px] tracking-[0.2em] uppercase text-muted-foreground/60">
+          Powered by{" "}
+          <a
+            href="https://dubcee.tech"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-red-hot hover:underline"
+          >
+            dubcee.tech
+          </a>
         </div>
       </div>
     </footer>
