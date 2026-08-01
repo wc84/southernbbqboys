@@ -25,6 +25,11 @@ const nextConfig: NextConfig = {
     root: path.resolve(__dirname),
   },
   images: {
+    // Netlify's Next.js plugin does not register the /_next/image route when
+    // basePath is set, so the optimizer 404s at /southernbbqboys{1,2}/_next/image.
+    // The raw files under public/ serve fine through the proxy, so skip the
+    // optimizer. Only the logo PNGs use next/image; the gallery uses plain <img>.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
