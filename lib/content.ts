@@ -225,6 +225,6 @@ export const marqueeItems = [
   "Minimum 25 guests",
   "72 hours notice",
   "Delivery & setup included",
-  "Hillsborough · Pinellas · Polk",
+  "Fort Lauderdale · Hollywood · Pompano Beach",
   "Whole hog on site",
 ]

@@ -101,7 +101,7 @@ export default function MidnightPit() {
           </h1>
 
           <p className="mx-auto mt-8 max-w-[500px] text-[17px] leading-[1.8] text-muted-foreground">
-            Full-service barbecue catering across Tampa Bay. Fourteen hours over
+            Full-service barbecue catering across Broward County. Fourteen hours over
             post oak, delivered hot to your door.
           </p>
 

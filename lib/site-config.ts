@@ -51,11 +51,11 @@ export const conceptNames: Record<Concept, string> = {
 
 export const business = {
   name: "Southern Barbecue Boys",
-  tagline: "Whole-hog and full-service barbecue catering across the Tampa Bay area.",
-  phone: "(813) 555-0142",
-  phoneHref: "tel:8135550142",
+  tagline: "Whole-hog and full-service barbecue catering across Broward County.",
+  phone: "(954) 555-0142",
+  phoneHref: "tel:9545550142",
   email: "orders@southernbbqboys.com",
-  serviceArea: "Hillsborough · Pinellas · Polk",
+  serviceArea: "Fort Lauderdale · Hollywood · Pompano Beach",
   terms: "Minimum 25 guests · 72 hours notice",
   instagram: "#",
 } as const

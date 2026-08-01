@@ -48,7 +48,7 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: `${business.name} — Barbecue Catering, Tampa Bay`,
+    default: `${business.name} — Barbecue Catering, Broward County`,
     template: `%s — ${business.name}`,
   },
   description: business.tagline,

@@ -67,7 +67,7 @@ function OrderTicket() {
         <TicketLine label="Brisket, ribs, pulled pork" value="incl." />
         <TicketLine label="Mac, collards, vinegar slaw" value="incl." />
         <TicketLine label="Extra rack, St. Louis ribs" value="$32.00" />
-        <TicketLine label="Delivery · Brandon, FL" value="$0.00" />
+        <TicketLine label="Delivery · Plantation, FL" value="$0.00" />
 
         {/* Perforation. The band is padded out so the BOOKED stamp lands on
             clear paper instead of across the line items. */}
@@ -125,7 +125,7 @@ export default function StampStencil() {
             <div className="mb-6.5 inline-flex items-center gap-2.5 border-[1.5px] border-foreground px-3 py-1.5">
               <span className="size-[7px] bg-red" />
               <span className="font-mono text-[10px] font-semibold tracking-[0.2em] uppercase">
-                Est. Tampa Bay · Catering Only
+                Est. Broward County · Catering Only
               </span>
             </div>
 
