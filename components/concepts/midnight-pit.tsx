@@ -8,7 +8,7 @@ import SiteFooter from "@/components/shared/site-footer"
 import SiteNav from "@/components/shared/site-nav"
 import PitTelemetry from "@/components/midnight/pit-telemetry"
 import { cuts, packages, steps } from "@/lib/content"
-import { business } from "@/lib/site-config"
+import { asset, business } from "@/lib/site-config"
 
 /* ── local primitives ─────────────────────────────────────── */
 
@@ -80,7 +80,7 @@ export default function MidnightPit() {
         <div className="relative z-[2] mx-auto w-full max-w-[1280px] px-6 text-center sm:px-8">
           <div className="relative mx-auto mb-10 size-[104px] opacity-90">
             <Image
-              src="/logo-white.png"
+              src={asset("/logo-white.png")}
               alt=""
               fill
               sizes="288px"

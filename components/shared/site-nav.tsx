@@ -7,7 +7,7 @@ import { Menu, X } from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
 
 import { MenuVertical } from "@/components/ui/menu-vertical"
-import { business, navLinks } from "@/lib/site-config"
+import { asset, business, navLinks } from "@/lib/site-config"
 import { cn } from "@/lib/utils"
 
 type SiteNavProps = {
@@ -59,7 +59,7 @@ export function SiteNav({ concept }: SiteNavProps) {
             aria-label={`${business.name} — home`}
           >
             <Image
-              src="/logo-white.png"
+              src={asset("/logo-white.png")}
               alt=""
               fill
               /* Oversized on purpose: the badge is dense line art, so a

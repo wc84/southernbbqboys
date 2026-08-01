@@ -3,6 +3,7 @@ import Link from "next/link"
 
 import {
   activeConcept,
+  asset,
   business,
   conceptNames,
   conceptUrls,
@@ -32,7 +33,7 @@ export function SiteFooter({ concept }: { concept: Concept }) {
           <div>
             <div className="relative mb-5 size-[88px]">
               <Image
-                src={isDark ? "/logo-white.png" : "/logo.png"}
+                src={asset(isDark ? "/logo-white.png" : "/logo.png")}
                 alt={business.name}
                 fill
                 sizes="256px"

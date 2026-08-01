@@ -2,7 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
-import { business } from "@/lib/site-config"
+import { asset, business } from "@/lib/site-config"
 
 const concepts = [
   {
@@ -32,7 +32,7 @@ export default function ConceptPicker() {
       <header className="mx-auto flex w-full max-w-[1240px] items-center gap-4 px-6 py-8 sm:px-8">
         <div className="relative size-12 shrink-0">
           <Image
-            src="/logo-white.png"
+            src={asset("/logo-white.png")}
             alt=""
             fill
             sizes="144px"

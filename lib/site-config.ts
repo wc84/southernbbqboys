@@ -26,6 +26,18 @@ export type Concept = "midnight" | "stamp"
 export const activeConcept =
   (process.env.NEXT_PUBLIC_CONCEPT as Concept | undefined) || null
 
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
+
+/**
+ * Prefix a /public asset with the deploy's basePath.
+ *
+ * next/image normally does this for you, but NOT when `images.unoptimized`
+ * is set (which this app needs — see next.config.ts). Without it, the logo
+ * resolves to dubcee.com/logo.png instead of
+ * dubcee.com/southernbbqboys1/logo.png and 404s.
+ */
+export const asset = (path: string) => `${basePath}${path}`
+
 /** Canonical public address of each concept, used for cross-links. */
 export const conceptUrls: Record<Concept, string> = {
   midnight: "https://dubcee.com/southernbbqboys1",

@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react"
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 
 import { LoaderGlitchText } from "@/components/ui/loader-glitch-text"
+import { asset } from "@/lib/site-config"
 import { cn } from "@/lib/utils"
 
 const useIsomorphicLayoutEffect =
@@ -112,7 +113,7 @@ export function IntroLoader({
               )}
             >
               <Image
-                src={isDark ? "/logo-white.png" : "/logo.png"}
+                src={asset(isDark ? "/logo-white.png" : "/logo.png")}
                 alt=""
                 fill
                 priority
