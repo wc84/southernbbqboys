@@ -1,0 +1,301 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ══════════════════════════════════════════════════════════════
+   SOUTHERN BARBECUE BOYS — TOKENS
+   Palette is strictly black / white / red. Every value below is a
+   shade of one of those three. Two concepts share the same token
+   NAMES so every component works unchanged in both; only the
+   values swap via [data-concept].
+   ══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* default = midnight (dark) so the app shell never flashes light */
+  --background: #08080a;
+  --foreground: #f7f6f4;
+
+  --surface: #101013;
+  --surface-2: #17171b;
+  --elevated: #1e1e23;
+
+  --border: #26262b;
+  --rule: #26262b;
+
+  --muted: #17171b;
+  --muted-foreground: #8c8a87;
+  --faint: #55545a;
+
+  --red: #e11414;
+  --red-hot: #ff3b21;
+  --red-deep: #8e0f14;
+
+  --primary: #e11414;
+  --primary-foreground: #ffffff;
+  --secondary: #17171b;
+  --secondary-foreground: #f7f6f4;
+  --accent: #1e1e23;
+  --accent-foreground: #f7f6f4;
+  --destructive: #e11414;
+  --destructive-foreground: #ffffff;
+  --input: #26262b;
+  --ring: #e11414;
+  --card: #101013;
+  --card-foreground: #f7f6f4;
+
+  --radius: 0px;
+}
+
+/* ── CONCEPT 2 · MIDNIGHT PIT ─────────────────────────────────
+   Black room, white type, one red light source.                */
+[data-concept="midnight"] {
+  --background: #08080a;
+  --foreground: #f7f6f4;
+
+  --surface: #101013;
+  --surface-2: #17171b;
+  --elevated: #1e1e23;
+
+  --border: #26262b;
+  --rule: #26262b;
+
+  --muted: #17171b;
+  --muted-foreground: #8c8a87;
+  --faint: #55545a;
+
+  --red: #e11414;
+  --red-hot: #ff3b21;
+  --red-deep: #8e0f14;
+
+  --primary: #e11414;
+  --primary-foreground: #ffffff;
+  --secondary: #17171b;
+  --secondary-foreground: #f7f6f4;
+  --accent: #1e1e23;
+  --accent-foreground: #f7f6f4;
+  --input: #26262b;
+  --ring: #ff3b21;
+  --card: #101013;
+  --card-foreground: #f7f6f4;
+}
+
+/* ── CONCEPT 3 · STAMP & STENCIL ──────────────────────────────
+   White stock, black ink, red rubber stamp.                    */
+[data-concept="stamp"] {
+  --background: #ffffff;
+  --foreground: #0b0b0c;
+
+  --surface: #ffffff;
+  --surface-2: #f2f1ef;
+  --elevated: #e9e7e4;
+
+  --border: #0b0b0c;
+  --rule: #d8d6d2;
+
+  --muted: #f2f1ef;
+  --muted-foreground: #56555a;
+  --faint: #8d8b88;
+
+  --red: #c4161c;
+  --red-hot: #e02a20;
+  --red-deep: #8e0f14;
+
+  --primary: #0b0b0c;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f1ef;
+  --secondary-foreground: #0b0b0c;
+  --accent: #e9e7e4;
+  --accent-foreground: #0b0b0c;
+  --input: #0b0b0c;
+  --ring: #c4161c;
+  --card: #ffffff;
+  --card-foreground: #0b0b0c;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-elevated: var(--elevated);
+  --color-border: var(--border);
+  --color-rule: var(--rule);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-faint: var(--faint);
+  --color-red: var(--red);
+  --color-red-hot: var(--red-hot);
+  --color-red-deep: var(--red-deep);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --font-display: var(--font-antonio), "Antonio", sans-serif;
+  --font-body: var(--font-spectral), "Spectral", serif;
+  --font-slab: var(--font-ultra), "Ultra", serif;
+  --font-grotesk: var(--font-archivo), "Archivo", sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", monospace;
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--red);
+    color: #fff;
+  }
+  /* Keeps the overscroll gutter the right colour per concept. */
+  body:has([data-concept="stamp"]) {
+    background: #ffffff;
+  }
+  body:has([data-concept="midnight"]) {
+    background: #08080a;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   FLIP CLOCK — keyframes live here rather than in styled-jsx so
+   the component stays a plain client component with no extra
+   runtime. Class names match components/ui/flip-clock.tsx.
+   ══════════════════════════════════════════════════════════════ */
+.animate-flip-top {
+  animation: flip-top-anim 0.6s ease-in forwards;
+}
+.animate-flip-bottom {
+  animation: flip-bottom-anim 0.6s ease-out forwards;
+}
+
+@keyframes flip-top-anim {
+  0% {
+    transform: rotateX(0deg);
+    z-index: 30;
+  }
+  50%,
+  100% {
+    transform: rotateX(-90deg);
+    z-index: 10;
+  }
+}
+
+@keyframes flip-bottom-anim {
+  0%,
+  50% {
+    transform: rotateX(90deg);
+    z-index: 10;
+  }
+  100% {
+    transform: rotateX(0deg);
+    z-index: 30;
+  }
+}
+
+/* ── glitch loader clip paths ─────────────────────────────── */
+@keyframes glitch-clip-1 {
+  0% { clip-path: inset(40% 0 61% 0); transform: translate(calc(-2px * var(--translate-scale)), calc(-1px * var(--translate-scale))); }
+  20% { clip-path: inset(92% 0 1% 0); transform: translate(calc(1px * var(--translate-scale)), calc(2px * var(--translate-scale))); }
+  40% { clip-path: inset(43% 0 1% 0); transform: translate(calc(-1px * var(--translate-scale)), calc(3px * var(--translate-scale))); }
+  60% { clip-path: inset(25% 0 58% 0); transform: translate(calc(3px * var(--translate-scale)), calc(-1px * var(--translate-scale))); }
+  80% { clip-path: inset(54% 0 7% 0); transform: translate(calc(-2px * var(--translate-scale)), calc(2px * var(--translate-scale))); }
+  100% { clip-path: inset(58% 0 43% 0); transform: translate(calc(2px * var(--translate-scale)), calc(-2px * var(--translate-scale))); }
+}
+
+@keyframes glitch-clip-2 {
+  0% { clip-path: inset(65% 0 13% 0); transform: translate(calc(2px * var(--translate-scale)), calc(1px * var(--translate-scale))); }
+  20% { clip-path: inset(79% 0 14% 0); transform: translate(calc(-3px * var(--translate-scale)), 0px); }
+  40% { clip-path: inset(32% 0 52% 0); transform: translate(calc(1px * var(--translate-scale)), calc(-2px * var(--translate-scale))); }
+  60% { clip-path: inset(8% 0 76% 0); transform: translate(calc(-1px * var(--translate-scale)), calc(3px * var(--translate-scale))); }
+  80% { clip-path: inset(71% 0 2% 0); transform: translate(calc(3px * var(--translate-scale)), calc(1px * var(--translate-scale))); }
+  100% { clip-path: inset(15% 0 62% 0); transform: translate(calc(-2px * var(--translate-scale)), calc(-1px * var(--translate-scale))); }
+}
+
+/* ── shared motifs ────────────────────────────────────────── */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dotgrid {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    color-mix(in srgb, var(--foreground) 6%, transparent) 1px,
+    transparent 0
+  );
+  background-size: 16px 16px;
+}
+
+@keyframes marquee-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee-slide 38s linear infinite;
+}
+
+@keyframes ember-breathe {
+  0%, 100% { opacity: 0.72; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.06); }
+}
+.ember-glow {
+  animation: ember-breathe 7s ease-in-out infinite;
+}
+
+@keyframes live-blink {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px var(--red); }
+  50% { opacity: 0.28; box-shadow: none; }
+}
+.live-dot {
+  animation: live-blink 2s ease-in-out infinite;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px currentColor;
+  paint-order: stroke fill;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .ember-glow,
+  .live-dot,
+  .animate-flip-top,
+  .animate-flip-bottom {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
