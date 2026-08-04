@@ -1,8 +1,10 @@
 import type { Metadata } from "next"
 
 import ConceptPicker from "@/components/concept-picker"
+import HighNoon from "@/components/concepts/high-noon"
 import MidnightPit from "@/components/concepts/midnight-pit"
 import StampStencil from "@/components/concepts/stamp-stencil"
+import PitSwitch from "@/components/pit-switch"
 import { activeConcept, business, conceptNames } from "@/lib/site-config"
 
 export const metadata: Metadata = {
@@ -16,7 +18,9 @@ export const metadata: Metadata = {
  * their design. With no env var set (local dev) you get the picker.
  */
 export default function Home() {
-  if (activeConcept === "midnight") return <MidnightPit />
+  // Site 1 carries both ends of the cook; the nav toggle picks between them.
+  if (activeConcept === "midnight")
+    return <PitSwitch midnight={<MidnightPit />} highNoon={<HighNoon />} />
   if (activeConcept === "stamp") return <StampStencil />
   return <ConceptPicker />
 }

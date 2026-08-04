@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react"
 import { Menu, X } from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
 
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
 import { MenuVertical } from "@/components/ui/menu-vertical"
 import { asset, business, navLinks } from "@/lib/site-config"
 import { cn } from "@/lib/utils"
@@ -83,7 +84,11 @@ export function SiteNav({ concept }: SiteNavProps) {
             Barbecue Boys
           </span>
 
-          <div className="ml-auto flex items-center gap-8">
+          <div className="ml-auto flex items-center gap-6 lg:gap-8">
+            {/* Site 1 only: swaps to the High Noon concept. Purely
+                additive — nothing else about Midnight Pit changes. */}
+            {isDark && <AnimatedThemeToggler className="order-2" />}
+
             <div className="hidden items-center gap-8 lg:flex">
               {inlineLinks.map((l) => (
                 <a

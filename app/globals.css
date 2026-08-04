@@ -113,6 +113,65 @@
   --card-foreground: #0b0b0c;
 }
 
+/* ── CONCEPT 4 · HIGH NOON ────────────────────────────────────
+   Midnight Pit's content and swagger, run through Stamp &
+   Stencil's press.
+
+   The thing that makes Stamp work on white is BLACK MASS: heavy
+   display type, solid black bars, 2px rules and hard offset
+   shadows, with red as a solid fill. Nothing floats and nothing
+   is soft. Take that structure and drop Midnight's elements into
+   it — the condensed Antonio display face, the centred badge
+   hero, the live pit telemetry, the numbered cut list, the
+   corner-ticked countdown.
+
+   Two rules govern every value below:
+
+   1. NO GREY TEXT. On white, grey type does not recede the way it
+      does on black — it just looks faded. --muted-foreground here
+      is ink at 90% strength, not a grey. --faint is still dark
+      enough to set 9px mono in.
+   2. NO SOFT LIGHT. Midnight's red is an ember that blooms; on
+      white a soft red bloom is a pink smudge. The same red is
+      re-cut as a hard-edged disc — the noon sun — and otherwise
+      only ever appears as a solid fill or a drawn rule.        */
+[data-concept="highnoon"] {
+  --background: #ffffff;
+  --foreground: #0b0b0c;
+
+  --surface: #f2f1ef;
+  --surface-2: #e9e7e4;
+  --elevated: #dcd9d4;
+
+  /* Structure is drawn in ink here, not implied with a hairline. */
+  --border: #0b0b0c;
+  --rule: #d5d2cd;
+
+  --muted: #f2f1ef;
+  /* Body copy. Ink, held just off pure black so it separates from
+     headings — 15.9:1 on white. The previous concept's #55514a read as
+     exactly the grey wash this is here to avoid. */
+  --muted-foreground: #22211f;
+  --faint: #4d4a46; /* 8.9:1 — small mono labels, still unmistakably ink */
+
+  --red: #c4161c;
+  --red-hot: #e02a20;
+  --red-deep: #8e0f14;
+
+  --primary: #0b0b0c;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f1ef;
+  --secondary-foreground: #0b0b0c;
+  --accent: #e9e7e4;
+  --accent-foreground: #0b0b0c;
+  --destructive: #c4161c;
+  --destructive-foreground: #ffffff;
+  --input: #0b0b0c;
+  --ring: #c4161c;
+  --card: #ffffff;
+  --card-foreground: #0b0b0c;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -179,6 +238,91 @@
   }
   body:has([data-concept="midnight"]) {
     background: #08080a;
+  }
+  body:has([data-concept="highnoon"]) {
+    background: #ffffff;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   HIGH NOON — MOTIFS
+   Everything here belongs to the noon concept only. The governing
+   rule is that NOTHING IS SOFT: no gradients, no blurs, no glows.
+   Midnight earns its atmosphere from light bleeding into a black
+   room; on white stock the same move turns to pink haze, and a
+   page built from soft edges and grey type has nothing holding it
+   down. Weight comes from ink instead.
+   ══════════════════════════════════════════════════════════════ */
+
+/* The noon sun: Midnight's ember, re-cut with a hard edge — drawn as a
+   ring you could have printed rather than a bloom. The hero used to carry
+   one of these plus a solid disc; both were cut because they crowded the
+   masthead. Still used behind the menu overlay and the closing CTA.
+
+   Thickness is a variable because a THIN ring at low opacity reads as a
+   stray hairline someone left behind; the same circle drawn heavy reads
+   as a graphic. On white there is no middle ground. */
+.sun-ring {
+  border-radius: 9999px;
+  border-style: solid;
+  border-color: var(--red);
+  border-width: var(--sun-ring-w, 12px);
+}
+
+/* Overhead light casts a hard shadow straight down. This is the
+   same offset-shadow language Stamp & Stencil uses on its cards. */
+.cast {
+  box-shadow: 7px 7px 0 var(--foreground);
+}
+.cast-red {
+  box-shadow: 7px 7px 0 var(--red);
+}
+.cast-sm {
+  box-shadow: 4px 4px 0 var(--foreground);
+}
+
+/* Hazard/awning stripe. Reads as painted kerb or a rolled awning
+   in full sun, and gives a section break something to be made of
+   other than a rule. */
+.stripe-red {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--red) 0 10px,
+    transparent 10px 20px
+  );
+}
+.stripe-ink {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--foreground) 0 10px,
+    transparent 10px 20px
+  );
+}
+
+/* ══════════════════════════════════════════════════════════════
+   CONCEPT SWITCH — circular wipe
+   components/ui/animated-theme-toggler.tsx drives the clip-path on
+   ::view-transition-new(root). The default cross-fade has to be
+   cancelled or it washes the wipe out, and the incoming snapshot
+   has to sit on top for the circle to read as a reveal.
+   ══════════════════════════════════════════════════════════════ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2147483646;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 

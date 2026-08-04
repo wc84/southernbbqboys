@@ -7,6 +7,7 @@ import {
   Ultra,
 } from "next/font/google"
 
+import { DEFAULT_PIT, pitInitScript } from "@/lib/pit-concept"
 import { business } from "@/lib/site-config"
 import "./globals.css"
 
@@ -58,7 +59,16 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    /* `data-pit` records which of site 1's two concepts is mounted. It
+       ships as the default and the inline script rewrites it from
+       localStorage before first paint, which is also what PitSwitch reads
+       during hydration. suppressHydrationWarning covers exactly that
+       rewrite — React would otherwise flag an attribute it did not
+       render. */
+    <html lang="en" data-pit={DEFAULT_PIT} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: pitInitScript }} />
+      </head>
       <body
         className={`${antonio.variable} ${spectral.variable} ${ultra.variable} ${archivo.variable} ${plexMono.variable} antialiased`}
       >
