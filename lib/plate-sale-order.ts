@@ -9,7 +9,7 @@
  * ─────────────────────────────────────────────────────────────
  */
 
-import { plates, rules, sides } from "@/lib/plate-sale"
+import { cutoff, event, plates, rules, sides } from "@/lib/plate-sale"
 
 /** `{ [itemId]: quantity }`. Absent id === 0. */
 export type Quantities = Record<string, number>
@@ -108,4 +108,63 @@ export function sanitize(input: unknown): Quantities {
     if (n) out[k] = n
   }
   return out
+}
+
+/** `$46` / `$46.50` — plate sale prices are whole dollars, so hide `.00`. */
+const money = (n: number) => (Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`)
+
+/**
+ * The order as plain text, for the body of the email.
+ *
+ * Lives beside the maths rather than in the component because it restates
+ * that maths: every figure here comes off the `OrderSummary` above, so the
+ * email can never disagree with what the visitor saw on screen.
+ */
+export function formatOrderText(
+  s: OrderSummary,
+  who: { name: string; phone: string; email: string; comments: string },
+) {
+  const pad = (label: string, value: string) => `  ${label.padEnd(9)}${value}`
+  const lines: string[] = [
+    "NEW PLATE SALE ORDER",
+    event.dateLabel,
+    "",
+    "CUSTOMER",
+    pad("Name", who.name),
+    pad("Phone", who.phone),
+    pad("Email", who.email),
+    "",
+  ]
+
+  if (s.plateLines.length) {
+    lines.push("PLATES")
+    for (const l of s.plateLines) {
+      lines.push(
+        `  ${l.qty} x ${l.name} @ ${money(l.unitPrice!)} = ${money(l.lineTotal!)}`,
+      )
+    }
+    lines.push("")
+  }
+
+  if (s.sideLines.length) {
+    lines.push("SIDES")
+    for (const l of s.sideLines) lines.push(`  ${l.qty} x ${l.name}`)
+    lines.push(
+      `  ${s.includedSides} included with ${s.plateCount} plate(s)` +
+        (s.extraSides
+          ? ` · ${s.extraSides} extra at ${money(rules.extraSidePrice)} = ${money(s.sidesSubtotal)}`
+          : " · no extras"),
+    )
+    lines.push("")
+  }
+
+  lines.push(`TOTAL  ${money(s.total)}`, "")
+  if (who.comments) lines.push("NOTES", `  ${who.comments}`, "")
+  lines.push(
+    "—",
+    "Sent from the plate sale page. Pickup only, no delivery.",
+    `Ordering closes ${cutoff.targetLabel}.`,
+  )
+
+  return lines.join("\n")
 }

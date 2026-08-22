@@ -12,8 +12,8 @@ import {
   money,
 } from "@/components/plate-sale/ps-primitives"
 import { fulfilment } from "@/lib/plate-sale"
-import type { OrderSummary, Quantities } from "@/lib/plate-sale-order"
-import { basePath } from "@/lib/site-config"
+import { formatOrderText } from "@/lib/plate-sale-order"
+import type { OrderSummary } from "@/lib/plate-sale-order"
 import { cn } from "@/lib/utils"
 
 /* ── field values ─────────────────────────────────────────────── */
@@ -22,6 +22,17 @@ type Values = { name: string; phone: string; email: string; comments: string }
 type Errors = Partial<Record<keyof Values | "order", string>>
 
 const EMPTY: Values = { name: "", phone: "", email: "", comments: "" }
+
+/**
+ * Web3Forms access key.
+ *
+ * Public on purpose. Their free plan REFUSES server-side submissions
+ * ("use our API in client side ... Pro plan is required"), so a route
+ * handler relaying this cannot work — the key has to reach the browser.
+ * That is the documented design: the key only says where mail goes, and
+ * Web3Forms does its own spam filtering on top of the honeypot below.
+ */
+const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
 
 /** `9545550142` becomes `(954) 555-0142`. Left alone if it is not ten digits. */
 function formatPhone(raw: string) {
@@ -195,12 +206,10 @@ const inputBase =
 
 export function PSForm({
   summary,
-  quantities,
   onEdit,
   onSent,
 }: {
   summary: OrderSummary
-  quantities: Quantities
   /** Sends the visitor back up to the menu. */
   onEdit: () => void
   /** Clears the built order, once it has actually been delivered. */
@@ -258,25 +267,58 @@ export function PSForm({
       return
     }
 
+    // Bot bait. A real visitor can never fill this in, so anything in it
+    // came from a script — accept silently rather than tell it why.
+    if (honeypot.current?.value) {
+      setReceipt({ summary, phone: formatPhone(values.phone) })
+      setStatus("sent")
+      return
+    }
+
     setStatus("sending")
     setFailure(null)
 
+    if (!ACCESS_KEY) {
+      setStatus("failed")
+      setFailure(
+        "Ordering by form is not switched on yet. Text us and we will take it down.",
+      )
+      return
+    }
+
     try {
-      // The only hand-written fetch in the app. next.config's basePath
-      // rewrites next/link and the router but NOT this, so the prefix has
-      // to be applied here or the POST 404s behind the dubcee.com proxy.
-      const res = await fetch(`${basePath}/api/plate-sale`, {
+      const phone = formatPhone(values.phone)
+      // Posted straight from the browser, NOT through a route handler.
+      // Web3Forms rejects server-side calls on the free plan ("use our API
+      // in client side… Pro plan is required"), which is what a server
+      // relay ran into. The access key is public by design; their own
+      // spam handling plus the honeypot above is the protection.
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify({
-          ...values,
-          phone: formatPhone(values.phone),
-          quantities,
-          company: honeypot.current?.value ?? "",
+          access_key: ACCESS_KEY,
+          subject: `Plate Sale order · ${values.name} · ${money(summary.total)}`,
+          from_name: "Southern BBQ Boys — Plate Sale",
+          replyto: values.email,
+          name: values.name,
+          phone,
+          email: values.email,
+          total: money(summary.total),
+          message: formatOrderText(summary, { ...values, phone }),
         }),
       })
-      const data = (await res.json().catch(() => ({}))) as { error?: string }
-      if (!res.ok) throw new Error(data.error || "That did not go through.")
+      const data = (await res.json().catch(() => ({}))) as {
+        success?: boolean
+        message?: string
+      }
+      if (!res.ok || !data.success)
+        throw new Error(
+          "We could not send that just now. Try again, or text us instead.",
+        )
 
       setReceipt({ summary, phone: formatPhone(values.phone) })
       setStatus("sent")

@@ -101,42 +101,52 @@ business with its own menu, cutoff and palette.
 | Menu, prices, date, terms, handles  | `lib/plate-sale.ts`                   |
 | Side-allowance and total maths      | `lib/plate-sale-order.ts`             |
 | Colours                             | `app/globals.css` → `[data-concept="platesale"]` |
-| Order email                         | `app/api/plate-sale/route.ts`         |
+| Order email body                    | `lib/plate-sale-order.ts` → `formatOrderText` |
 
 ### Turning the order form on
 
-The form posts to `/api/plate-sale`, which relays to **Web3Forms**. One
-environment variable, no DNS, no domain verification:
+The form posts **straight from the browser** to Web3Forms. One environment
+variable, no DNS, no domain verification:
 
-1. Go to <https://web3forms.com> and enter **mrjperk@gmail.com** as the
-   destination. The access key is emailed to that address.
-2. Put it in `.env.local` as `WEB3FORMS_ACCESS_KEY=…` for local dev.
-3. Add the same variable in the Netlify UI (Site settings → Environment
-   variables) for the deploy.
+1. Go to <https://web3forms.com> and enter the destination inbox. The access
+   key is emailed to that address. (Currently **wonchoe84@gmail.com**.)
+2. `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=…` in `.env.local` for local dev, and
+   the same variable on the Netlify site.
 
-> **Web3Forms mails to whichever address the key was created under.** There is
-> no `to` field to set. Changing the recipient means issuing a new key — not
-> editing the route.
+> **The key is public on purpose.** Web3Forms refuses server-side calls on
+> the free plan — *"use our API in client side … Pro plan is required"* — so
+> a route handler relaying the submission returns 403. There used to be one
+> here; it was deleted because it cannot work. The key only names the
+> destination inbox, and Web3Forms filters spam on top of the form's own
+> honeypot.
 
-Until the key is set, the route answers `503` with a message telling the
-visitor to call instead, and writes the full order to the function log so
-nothing submitted during setup is lost.
+> **Web3Forms mails to whichever address created the key.** There is no `to`
+> field. Changing the recipient means issuing a new key, not editing code.
 
-The route never trusts the browser's arithmetic. It re-derives item names,
-unit prices, the side allowance and the total from `lib/plate-sale.ts`; the
-browser only chooses ids and quantities. A honeypot field catches scripted
-posts.
+Without the key the form tells the visitor to text instead, and the TEXT
+button in the footer opens their messaging app to the number in
+`textLine` (`lib/plate-sale.ts`).
+
+The email body is built by `formatOrderText` in `lib/plate-sale-order.ts`,
+beside the pricing maths, so the email can never disagree with the totals
+the visitor saw on screen.
 
 ### The selection language
 
 Menu cards are toggle buttons, not checkboxes. Three states, and hover has to
 be distinguishable from chosen at a glance, so they use different colours:
 
-| State  | Edge | Ground     | Cast shadow |
-| ------ | ---- | ---------- | ----------- |
-| Rest   | ink  | white      | grey        |
-| Hover  | blue | white      | pale blue   |
-| Chosen | blue | pale blue  | **red**     |
+| State  | Edge     | Ground    | Cast shadow |
+| ------ | -------- | --------- | ----------- |
+| Rest   | ink      | white     | grey        |
+| Hover  | ink kept | white     | **red**     |
+| Chosen | blue     | pale blue | **red**     |
+
+The page splits the palette by job: **red is interaction** — every hover
+fill, every shadow a control throws, the prices — and **blue is state**, so
+only a card you have actually chosen wears blue. The edge stays ink on
+hover; turning it red merged it into the red ADD block and the red shadow,
+and the card lost its outline exactly when it should feel most solid.
 
 `aria-pressed` carries the same fact to a screen reader that the colour
 carries visually. The stepper is a **sibling** of the card button, never
@@ -152,20 +162,58 @@ relationship between two sections rather than a property of any one item.
 
 ### Checkerboard
 
-`.checker` / `.checker-thin` in `globals.css`, one painted
+`.checker` / `.checker-strip` in `globals.css`, one painted
 `repeating-conic-gradient` rather than a grid of nodes. Square size and row
 count are set by **plain CSS custom properties in those rules**, not by
 Tailwind arbitrary-property classes on the element: Tailwind ships utilities
 inside `@layer utilities`, and unlayered rules outrank every layer, so a
 `[--check-sq:11px]` in a class list would silently lose.
 
+**Every `--check-sq` must be a multiple of 4.** Windows commonly runs at 125%
+display scaling, and a square size that is not a multiple of 4 lands on a
+half device-pixel there (10px × 1.25 = 12.5). The browser resamples the
+tile, shaving the top row and fringing every edge — correct at 100%, visibly
+broken at 125%. 4 is the smallest step that stays whole at both 1.25× and
+1.5×.
+
 ## Deploy
 
-Its own Netlify site (same pattern as `rd60` and `simplesolutions`):
-`npm run build`, publish `.next`, `@netlify/plugin-nextjs`. To surface it at
-`dubcee.com/southernbbqboys`, add an exact-match redirect **before** the
-wildcard in the root `netlify.toml` — see the `/simplesolutions` comment there
-for why the order matters.
+**Four steps. Follow them; do not re-derive them.**
+
+1. **Create a Netlify site** for the path. One site per path — `basePath`
+   holds one prefix per build, which is the whole reason this repo has four
+   sites.
+2. **Set its build env vars** with the Netlify *API*, not `env:set`:
+   `NEXT_PUBLIC_BASE_PATH=/<path>`, plus `NEXT_PUBLIC_CONCEPT` or
+   `NEXT_PUBLIC_SITE`. Read them back to confirm.
+3. **Build on Netlify**, not locally: `netlify api createSiteBuild`.
+4. **Add a redirect pair** to the root `netlify.toml` and `git push`.
+
+| Path                | Netlify site        | Env                                              |
+| ------------------- | ------------------- | ------------------------------------------------ |
+| `/southernbbqboys1` | `southernbbqboys1`  | `BASE_PATH=/southernbbqboys1`, `CONCEPT=midnight` |
+| `/southernbbqboys2` | `southernbbqboys2`  | `BASE_PATH=/southernbbqboys2`, `CONCEPT=stamp`    |
+| `/southernbbqboys3` | `southernbbqboys3`  | `BASE_PATH=/southernbbqboys3`                     |
+| `/sbb`              | `dubcee-sbb`        | `BASE_PATH=/sbb`, `SITE=plate-sale`               |
+
+### Traps, each of which cost real time once
+
+- **`dubcee.com` IS git-connected** — `wc84/dubcee`, branch **`master`**.
+  Step 4 is a plain `git push`; never `netlify deploy` that repo. The
+  per-path sites are *not* git-connected (`build_settings: {}`) — do not
+  generalise from a leaf site to the root.
+- **`netlify env:set --site <id>` silently ignores `--site`** and writes to
+  whatever `.netlify/state.json` points at. This once put `/sbb` onto
+  `southernbbqboys1`. Use `netlify api createEnvVars` / `updateEnvVar` with
+  `accountId` + `siteId`.
+- **`netlify deploy --build` fails on Windows** ("Failed publishing static
+  content", `@netlify/plugin-nextjs`). Build on Netlify instead.
+- **Git Bash rewrites `/sbb` into `C:/Program Files/Git/sbb`.** Export
+  `MSYS_NO_PATHCONV=1` before any netlify command carrying a leading-slash
+  value.
+- In the root `netlify.toml` an **exact match must precede its wildcard
+  sibling** — `/path/*` also matches bare `/path`, and the wrong order
+  causes a same-path redirect loop.
 
 `_concepts/` and `files.zip` are the original HTML concepts, kept for reference
 and excluded from the build.

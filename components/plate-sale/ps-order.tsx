@@ -73,7 +73,6 @@ export function PSOrder() {
       <div ref={formRef}>
         <PSForm
           summary={summary}
-          quantities={quantities}
           onEdit={() => jump("menu")}
           onSent={() => setQuantities({})}
         />
