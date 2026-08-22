@@ -293,23 +293,30 @@ export function PSForm({
       // in client side… Pro plan is required"), which is what a server
       // relay ran into. The access key is public by design; their own
       // spam handling plus the honeypot above is the protection.
+      // FormData, NOT JSON. `Content-Type: application/json` is not a
+      // CORS-safelisted value, so it turns this into a preflighted request
+      // and Web3Forms does not answer the OPTIONS — the browser blocks it
+      // before it ever leaves ("No 'Access-Control-Allow-Origin' header").
+      // multipart/form-data is safelisted, so the POST goes straight out.
+      // Do not set Content-Type by hand; the browser adds the boundary.
+      const form = new FormData()
+      form.append("access_key", ACCESS_KEY)
+      form.append(
+        "subject",
+        `Plate Sale order · ${values.name} · ${money(summary.total)}`,
+      )
+      form.append("from_name", "Southern BBQ Boys — Plate Sale")
+      form.append("replyto", values.email)
+      form.append("name", values.name)
+      form.append("phone", phone)
+      form.append("email", values.email)
+      form.append("total", money(summary.total))
+      form.append("message", formatOrderText(summary, { ...values, phone }))
+
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: ACCESS_KEY,
-          subject: `Plate Sale order · ${values.name} · ${money(summary.total)}`,
-          from_name: "Southern BBQ Boys — Plate Sale",
-          replyto: values.email,
-          name: values.name,
-          phone,
-          email: values.email,
-          total: money(summary.total),
-          message: formatOrderText(summary, { ...values, phone }),
-        }),
+        headers: { Accept: "application/json" },
+        body: form,
       })
       const data = (await res.json().catch(() => ({}))) as {
         success?: boolean
