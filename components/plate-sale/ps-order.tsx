@@ -62,7 +62,6 @@ export function PSOrder() {
     <>
       <PSMenu
         qty={quantities}
-        summary={summary}
         onToggle={toggle}
         onAdd={add}
         onRemove={remove}

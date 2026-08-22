@@ -71,7 +71,7 @@ export const plates: Plate[] = [
     name: "Whole Rack Ribs",
     desc: "The full slab. Same rub, same wood, twice the ribs.",
     price: 40,
-    tag: "Feeds two",
+    tag: "Best value",
   },
   {
     id: "leg-quarter",
@@ -84,7 +84,6 @@ export const plates: Plate[] = [
     name: "Leg Quarter & Ribs",
     desc: "A leg quarter alongside a half rack. The one people come back for.",
     price: 30,
-    tag: "Best value",
   },
 ]
 

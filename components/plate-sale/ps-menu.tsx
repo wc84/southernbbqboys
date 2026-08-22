@@ -5,81 +5,53 @@ import {
   PSChecker,
   PSSection,
   PSSectionHead,
-  money,
 } from "@/components/plate-sale/ps-primitives"
 import Reveal from "@/components/shared/reveal"
-import { plates, rules, sides } from "@/lib/plate-sale"
-import type { OrderSummary, Quantities } from "@/lib/plate-sale-order"
-import { cn } from "@/lib/utils"
+import { plates, sides } from "@/lib/plate-sale"
+import type { Quantities } from "@/lib/plate-sale-order"
 
 /**
- * The side allowance, stated in words as it changes.
+ * One of the flyer's two standing rules, set as a strip under its heading.
  *
- * This is the one rule on the flyer that a grid of cards cannot show by
- * itself — "2 sides and cornbread" is a relationship between two
- * sections, not a property of any one item. Putting it in a live region
- * above the sides means the arithmetic explains itself as the visitor
- * builds, instead of being litigated in fine print underneath.
+ * Both are printed statements, not live status: the running arithmetic
+ * (how many sides are included, how many are extra) is stated once in the
+ * order recap, where the visitor is checking the total anyway. Repeating
+ * it here as a changing sentence made the menu read like a form.
  */
-function allowanceNote(s: OrderSummary) {
-  const { plateCount, includedSides, sidesRemaining, extraSides, sidesSubtotal } = s
-
-  if (plateCount === 0)
-    return {
-      tone: "idle" as const,
-      text: `On their own, sides are ${money(rules.extraSidePrice)} each. Add a plate above and two come with it.`,
-    }
-  if (sidesRemaining > 0)
-    return {
-      tone: "todo" as const,
-      text: `${includedSides} sides included with your ${plateCount} plate${plateCount > 1 ? "s" : ""} — ${sidesRemaining} still to pick.`,
-    }
-  if (extraSides > 0)
-    return {
-      tone: "extra" as const,
-      text: `${includedSides} included · ${extraSides} extra at ${money(rules.extraSidePrice)} = ${money(sidesSubtotal)}.`,
-    }
-  return {
-    tone: "done" as const,
-    text: `All ${includedSides} included sides picked. Cornbread comes with every plate.`,
-  }
+function PSRule({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="mx-auto mt-9 flex max-w-[620px] items-center justify-center gap-3 border-2 border-rule bg-elevated px-4 py-3.5 text-center font-mono text-[10.5px] leading-[1.6] font-medium tracking-[0.09em] uppercase text-faint sm:text-[11px]">
+      <span aria-hidden className="size-[7px] shrink-0 bg-red" />
+      {children}
+    </p>
+  )
 }
-
-const NOTE_TONE = {
-  idle: "border-rule bg-elevated text-faint",
-  todo: "border-blue bg-blue-pale text-blue",
-  extra: "border-red bg-elevated text-red",
-  done: "border-blue bg-blue-pale text-blue",
-} as const
 
 export function PSMenu({
   qty,
-  summary,
   onToggle,
   onAdd,
   onRemove,
 }: {
   qty: Quantities
-  summary: OrderSummary
   onToggle: (id: string) => void
   onAdd: (id: string) => void
   onRemove: (id: string) => void
 }) {
-  const note = allowanceNote(summary)
-
   return (
     <>
-      <PSSection id="menu" className="scroll-mt-[110px] pt-16 pb-14 sm:pt-20 sm:pb-16">
+      <PSSection
+        id="menu"
+        className="scroll-mt-[110px] pt-16 pb-14 sm:pt-20 sm:pb-16"
+      >
         <Reveal>
-          <PSSectionHead
-            script="Off the pit"
-            title="Meats"
-            note="Every plate arrives with two sides and cornbread. Select a plate to add it, and select it again to take it off."
-          />
+          <PSSectionHead script="Off the pit" title="Meats" />
         </Reveal>
 
         <Reveal delay={0.06}>
-          <ul className="mt-11 grid gap-4 sm:gap-5 md:grid-cols-2">
+          <PSRule>All orders come with 2 sides and cornbread</PSRule>
+
+          <ul className="mt-7 grid gap-4 sm:gap-5 md:grid-cols-2">
             {plates.map((p) => (
               <PSItemCard
                 key={p.id}
@@ -101,30 +73,11 @@ export function PSMenu({
 
       <PSSection className="pt-14 pb-16 sm:pt-16 sm:pb-20">
         <Reveal>
-          <PSSectionHead
-            script="On the side"
-            title="Sides"
-            note="Two come with every plate. Anything past your allowance is five dollars."
-          />
+          <PSSectionHead script="On the side" title="Sides" />
         </Reveal>
 
         <Reveal delay={0.06}>
-          <p
-            aria-live="polite"
-            className={cn(
-              "mx-auto mt-9 flex max-w-[620px] items-center justify-center gap-3 border-2 px-4 py-3.5 text-center font-mono text-[10.5px] leading-[1.6] font-medium tracking-[0.09em] uppercase transition-colors duration-200 sm:text-[11px]",
-              NOTE_TONE[note.tone],
-            )}
-          >
-            <span
-              aria-hidden
-              className={cn(
-                "size-[7px] shrink-0",
-                note.tone === "extra" ? "bg-red" : "bg-blue",
-              )}
-            />
-            {note.text}
-          </p>
+          <PSRule>Extra Sides $5 Each</PSRule>
 
           <ul className="mt-7 grid gap-4 sm:gap-5 md:grid-cols-2">
             {sides.map((s) => (
