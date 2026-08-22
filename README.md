@@ -176,6 +176,27 @@ tile, shaving the top row and fringing every edge — correct at 100%, visibly
 broken at 125%. 4 is the smallest step that stays whole at both 1.25× and
 1.5×.
 
+### The order book (`/sbb/orders`)
+
+Every submitted order is recorded as well as emailed. The page lists them
+newest-first with a running total, and exports **CSV (opens in Excel)** or
+raw JSON.
+
+- **Storage:** Netlify Blobs, one blob per order. Not a single JSON array —
+  two people ordering at the same moment would clobber each other.
+- **Guard:** `ORDERS_PASSWORD` on the Netlify site, sent in an
+  `x-orders-key` header and compared server-side. Server-only, never
+  `NEXT_PUBLIC_`. The page is also `robots: noindex`.
+- **Recording never blocks ordering.** `POST /api/orders` is fired without
+  being awaited into the submit path, so if the store is unavailable the
+  customer still gets their confirmation and the email still lands; the
+  failure is logged in the function log instead.
+- **Totals are re-derived server-side** from `lib/plate-sale.ts`. The
+  browser only sends item ids, quantities and contact details, so a
+  tampered payload cannot write a fake total into the book.
+- The CSV prefixes any cell starting `=`, `+`, `-` or `@` with `'`, so
+  Excel does not read a customer's note as a formula.
+
 ## Deploy
 
 **Four steps. Follow them; do not re-derive them.**

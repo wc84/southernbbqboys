@@ -13,7 +13,8 @@ import {
 } from "@/components/plate-sale/ps-primitives"
 import { fulfilment } from "@/lib/plate-sale"
 import { formatOrderText } from "@/lib/plate-sale-order"
-import type { OrderSummary } from "@/lib/plate-sale-order"
+import type { OrderSummary, Quantities } from "@/lib/plate-sale-order"
+import { basePath } from "@/lib/site-config"
 import { cn } from "@/lib/utils"
 
 /* ── field values ─────────────────────────────────────────────── */
@@ -206,10 +207,12 @@ const inputBase =
 
 export function PSForm({
   summary,
+  quantities,
   onEdit,
   onSent,
 }: {
   summary: OrderSummary
+  quantities: Quantities
   /** Sends the visitor back up to the menu. */
   onEdit: () => void
   /** Clears the built order, once it has actually been delivered. */
@@ -312,6 +315,17 @@ export function PSForm({
       form.append("email", values.email)
       form.append("total", money(summary.total))
       form.append("message", formatOrderText(summary, { ...values, phone }))
+
+      // Record it in the order book too. Deliberately NOT awaited into the
+      // same failure path: the email is what actually gets the order
+      // cooked, so a storage hiccup must never show the customer an error
+      // or stop them ordering. Anything that fails here is logged by the
+      // route and the email still lands.
+      void fetch(`${basePath}/api/orders`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...values, phone, quantities }),
+      }).catch(() => {})
 
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
