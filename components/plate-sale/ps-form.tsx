@@ -366,7 +366,7 @@ export function PSForm({
                 Thank you
               </p>
               <p className="mx-auto mt-3 max-w-[42ch] text-[15.5px] leading-[1.65] font-medium text-muted-foreground">
-                Jay texts {receipt.phone} with the pickup window, the address,
+                Perk texts {receipt.phone} with the pickup window, the address,
                 and how to pay. Nothing was charged on this page.
               </p>
               <div className="mt-8 text-left">
@@ -398,7 +398,7 @@ export function PSForm({
       <PSSectionHead
         script="Last step"
         title="Send the order"
-        note="Nothing is charged here. Jay reads this, then texts you the pickup window, the address, and how to pay."
+        note="Nothing is charged here. Perk reads this, then texts you the pickup window, the address, and how to pay."
       />
 
       <form

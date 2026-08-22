@@ -132,7 +132,7 @@ export const terms = [
 /** Small print under the order form. */
 export const fulfilment = {
   heading: "After you send this",
-  body: "Jay texts you back with the pickup window, the address, and how to pay. Nothing is charged through this page.",
+  body: "Perk texts you back with the pickup window, the address, and how to pay. Nothing is charged through this page.",
 } as const
 
 /** The two handles printed at the foot of the flyer. */
