@@ -29,6 +29,22 @@ export const activeConcept =
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
 
 /**
+ * SITE 4 — THE PLATE SALE
+ *
+ *   site 4  NEXT_PUBLIC_BASE_PATH=/sbb  NEXT_PUBLIC_SITE=plate-sale
+ *
+ * resolving at dubcee.com/sbb. Set, `/` mounts the plate sale instead of
+ * the concept picker, so the client gets dubcee.com/sbb rather than
+ * dubcee.com/sbb/plate-sale.
+ *
+ * Deliberately its own variable rather than another `NEXT_PUBLIC_CONCEPT`
+ * value: the plate sale is not a treatment of the catering site, it is a
+ * different piece of business, and widening the `Concept` union would
+ * force meaningless entries into `conceptUrls` and `conceptNames`.
+ */
+export const isPlateSale = process.env.NEXT_PUBLIC_SITE === "plate-sale"
+
+/**
  * Prefix a /public asset with the deploy's basePath.
  *
  * next/image normally does this for you, but NOT when `images.unoptimized`

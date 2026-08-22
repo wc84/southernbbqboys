@@ -5,6 +5,7 @@ import {
   IBM_Plex_Mono,
   Spectral,
   Ultra,
+  Yellowtail,
 } from "next/font/google"
 
 import { DEFAULT_PIT, pitInitScript } from "@/lib/pit-concept"
@@ -47,6 +48,16 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 })
 
+/* The Plate Sale masthead's script line. Only that concept uses it, but
+   next/font hoists every declaration in this file either way — one 400
+   weight of a display face, latin subset, so it costs a single woff2. */
+const yellowtail = Yellowtail({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-yellowtail",
+  display: "swap",
+})
+
 export const metadata: Metadata = {
   title: {
     default: `${business.name} — Barbecue Catering, Broward County`,
@@ -70,7 +81,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: pitInitScript }} />
       </head>
       <body
-        className={`${antonio.variable} ${spectral.variable} ${ultra.variable} ${archivo.variable} ${plexMono.variable} antialiased`}
+        className={`${antonio.variable} ${spectral.variable} ${ultra.variable} ${archivo.variable} ${plexMono.variable} ${yellowtail.variable} antialiased`}
       >
         {children}
       </body>

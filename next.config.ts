@@ -12,8 +12,11 @@ import path from "path"
 // proxy work at all. It is set per-site in the Netlify UI, NOT hardcoded --
 // leaving it empty is what local dev uses.
 //
-// It does NOT prefix raw fetch() calls written by hand; those would need to
-// read NEXT_PUBLIC_BASE_PATH themselves. There are none in this app today.
+// It does NOT prefix raw fetch() calls written by hand; those have to apply
+// the prefix themselves. One does: the order POST in
+// components/plate-sale/ps-form.tsx, which reads `basePath` from
+// lib/site-config before hitting /api/plate-sale. Any new fetch() must do
+// the same or it 404s behind the proxy.
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
 
 const nextConfig: NextConfig = {

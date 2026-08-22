@@ -1,0 +1,292 @@
+{
+  "version": 1,
+  "project": {
+    "name": "southernbbqboys",
+    "productType": null,
+    "stack": [
+      "nextjs",
+      "react",
+      "shadcn",
+      "tailwind-v4"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "app/globals.css"
+    ],
+    "components": [
+      "components/ui"
+    ],
+    "assets": [],
+    "instructions": []
+  },
+  "design": {
+    "colorMode": "light-and-dark",
+    "colors": {
+      "--background": {
+        "value": "#ffffff",
+        "source": "app/globals.css"
+      },
+      "--foreground": {
+        "value": "#0b0b0c",
+        "source": "app/globals.css"
+      },
+      "--border": {
+        "value": "#0b0b0c",
+        "source": "app/globals.css"
+      },
+      "--muted": {
+        "value": "#f2f1ef",
+        "source": "app/globals.css"
+      },
+      "--muted-foreground": {
+        "value": "#22211f",
+        "source": "app/globals.css"
+      },
+      "--primary": {
+        "value": "#0b0b0c",
+        "source": "app/globals.css"
+      },
+      "--primary-foreground": {
+        "value": "#ffffff",
+        "source": "app/globals.css"
+      },
+      "--secondary": {
+        "value": "#f2f1ef",
+        "source": "app/globals.css"
+      },
+      "--secondary-foreground": {
+        "value": "#0b0b0c",
+        "source": "app/globals.css"
+      },
+      "--accent": {
+        "value": "#e9e7e4",
+        "source": "app/globals.css"
+      },
+      "--accent-foreground": {
+        "value": "#0b0b0c",
+        "source": "app/globals.css"
+      },
+      "--destructive": {
+        "value": "#c4161c",
+        "source": "app/globals.css"
+      },
+      "--destructive-foreground": {
+        "value": "#ffffff",
+        "source": "app/globals.css"
+      },
+      "--ring": {
+        "value": "#c4161c",
+        "source": "app/globals.css"
+      },
+      "--card-foreground": {
+        "value": "#0b0b0c",
+        "source": "app/globals.css"
+      },
+      "--color-background": {
+        "value": "var(--background)",
+        "source": "app/globals.css"
+      },
+      "--color-foreground": {
+        "value": "var(--foreground)",
+        "source": "app/globals.css"
+      },
+      "--color-surface": {
+        "value": "var(--surface)",
+        "source": "app/globals.css"
+      },
+      "--color-surface-2": {
+        "value": "var(--surface-2)",
+        "source": "app/globals.css"
+      },
+      "--color-elevated": {
+        "value": "var(--elevated)",
+        "source": "app/globals.css"
+      },
+      "--color-border": {
+        "value": "var(--border)",
+        "source": "app/globals.css"
+      },
+      "--color-rule": {
+        "value": "var(--rule)",
+        "source": "app/globals.css"
+      },
+      "--color-muted": {
+        "value": "var(--muted)",
+        "source": "app/globals.css"
+      },
+      "--color-muted-foreground": {
+        "value": "var(--muted-foreground)",
+        "source": "app/globals.css"
+      },
+      "--color-faint": {
+        "value": "var(--faint)",
+        "source": "app/globals.css"
+      },
+      "--color-red": {
+        "value": "var(--red)",
+        "source": "app/globals.css"
+      },
+      "--color-red-hot": {
+        "value": "var(--red-hot)",
+        "source": "app/globals.css"
+      },
+      "--color-red-deep": {
+        "value": "var(--red-deep)",
+        "source": "app/globals.css"
+      },
+      "--color-primary": {
+        "value": "var(--primary)",
+        "source": "app/globals.css"
+      },
+      "--color-primary-foreground": {
+        "value": "var(--primary-foreground)",
+        "source": "app/globals.css"
+      },
+      "--color-secondary": {
+        "value": "var(--secondary)",
+        "source": "app/globals.css"
+      },
+      "--color-secondary-foreground": {
+        "value": "var(--secondary-foreground)",
+        "source": "app/globals.css"
+      },
+      "--color-accent": {
+        "value": "var(--accent)",
+        "source": "app/globals.css"
+      },
+      "--color-accent-foreground": {
+        "value": "var(--accent-foreground)",
+        "source": "app/globals.css"
+      },
+      "--color-destructive": {
+        "value": "var(--destructive)",
+        "source": "app/globals.css"
+      },
+      "--color-destructive-foreground": {
+        "value": "var(--destructive-foreground)",
+        "source": "app/globals.css"
+      },
+      "--color-input": {
+        "value": "var(--input)",
+        "source": "app/globals.css"
+      },
+      "--color-ring": {
+        "value": "var(--ring)",
+        "source": "app/globals.css"
+      },
+      "--color-card": {
+        "value": "var(--card)",
+        "source": "app/globals.css"
+      },
+      "--color-card-foreground": {
+        "value": "var(--card-foreground)",
+        "source": "app/globals.css"
+      }
+    },
+    "typography": {
+      "--font-display": {
+        "value": "var(--font-antonio), \"Antonio\", sans-serif",
+        "source": "app/globals.css"
+      },
+      "--font-body": {
+        "value": "var(--font-spectral), \"Spectral\", serif",
+        "source": "app/globals.css"
+      },
+      "--font-slab": {
+        "value": "var(--font-ultra), \"Ultra\", serif",
+        "source": "app/globals.css"
+      },
+      "--font-grotesk": {
+        "value": "var(--font-archivo), \"Archivo\", sans-serif",
+        "source": "app/globals.css"
+      },
+      "--font-mono": {
+        "value": "var(--font-plex-mono), \"IBM Plex Mono\", monospace",
+        "source": "app/globals.css"
+      }
+    },
+    "spacing": {},
+    "radius": {
+      "--radius": {
+        "value": "0px",
+        "source": "app/globals.css"
+      },
+      "--radius-sm": {
+        "value": "0px",
+        "source": "app/globals.css"
+      },
+      "--radius-md": {
+        "value": "0px",
+        "source": "app/globals.css"
+      },
+      "--radius-lg": {
+        "value": "0px",
+        "source": "app/globals.css"
+      }
+    },
+    "shadows": {},
+    "motion": {},
+    "density": "unknown"
+  },
+  "components": {
+    "installed": [
+      "animated-theme-toggler",
+      "flip-clock",
+      "great-ui-image-hover-reveal",
+      "loader-glitch-text",
+      "menu-vertical"
+    ],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [],
+    "avoid": []
+  },
+  "decisions": [
+    {
+      "id": "plate-sale-concept",
+      "scope": "app/plate-sale",
+      "decision": "Plate Sale runs its own palette: the printed flyer elevated. Warm paper #faf8f4 instead of the flyer cold blue-white, display blue sunk to #17347e so it carries body copy, red held back to prices and the chosen state only.",
+      "rationale": "The other four routes are treatments of one catering site and are strictly black/white/red. This is a separate dated event, so it gets data-concept=platesale rather than bending an existing concept.",
+      "rules": [
+        "No grey text. --muted-foreground is blue-black ink at 13.4:1, carried over from the High Noon lesson.",
+        "Red is punctuation: prices, the script line, the chosen state. Never a surface.",
+        "Menu selection uses three colour-distinct states — rest ink edge, hover blue edge, chosen blue edge with a red cast shadow.",
+        "Checkerboard sizing lives in .checker / .checker-thin, never in Tailwind arbitrary-property classes: unlayered rules outrank @layer utilities."
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "fact": "components.installed",
+      "source": "components/ui"
+    },
+    {
+      "fact": "design.colorMode:light-and-dark",
+      "source": "app/globals.css"
+    },
+    {
+      "fact": "design.tokens",
+      "source": "app/globals.css"
+    },
+    {
+      "fact": "project.stack:nextjs",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:react",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:shadcn",
+      "source": "components.json"
+    },
+    {
+      "fact": "project.stack:tailwind-v4",
+      "source": "package.json"
+    }
+  ],
+  "generatedAt": "2026-08-22T14:06:38.619Z"
+}

@@ -1,13 +1,16 @@
 # Southern Barbecue Boys
 
 Standalone Next.js 16 app (App Router, Tailwind 4, TypeScript, shadcn structure).
-Two design concepts built from the same content and components.
+Four design concepts built from the same content and components, plus a
+dated plate sale that stands on its own.
 
 | Route             | Concept              | Look                                      |
 | ----------------- | -------------------- | ----------------------------------------- |
 | `/`               | Concept picker       | Side-by-side chooser                      |
 | `/midnight-pit`   | Concept 2            | Black room, white type, one red light     |
 | `/stamp-stencil`  | Concept 3            | White stock, black ink, red rubber stamp  |
+| `/high-noon`      | Concept 4            | Concept 2 printed on white stock          |
+| `/plate-sale`     | Plate sale           | The dated flyer, blue + red on warm paper |
 
 ## Run
 
@@ -25,6 +28,7 @@ npm run build
 | Phone / email / service area    | `lib/site-config.ts` → `business`           |
 | Nav + footer links              | `lib/site-config.ts`                        |
 | Menu items, packages, steps     | `lib/content.ts`                            |
+| **Plate sale menu + prices**    | `lib/plate-sale.ts`                          |
 | Food photos                     | `lib/content.ts` → `gallery`                |
 | Colours (both concepts)         | `app/globals.css`                           |
 
@@ -84,6 +88,76 @@ Regenerate the derived files from `southernbbqboys_logo.png` if the mark changes
 
 Gallery photos are Unsplash placeholders — swap `gallery[].src` in
 `lib/content.ts` for the real shoot.
+
+## Plate Sale (`/plate-sale`)
+
+A dated, one-day plate sale built from the printed flyer. It is deliberately
+**not** part of the concept toggle: the other four routes are alternative
+treatments of the same standing catering site, this is a different piece of
+business with its own menu, cutoff and palette.
+
+| What                                | File                                  |
+| ----------------------------------- | ------------------------------------- |
+| Menu, prices, date, terms, handles  | `lib/plate-sale.ts`                   |
+| Side-allowance and total maths      | `lib/plate-sale-order.ts`             |
+| Colours                             | `app/globals.css` → `[data-concept="platesale"]` |
+| Order email                         | `app/api/plate-sale/route.ts`         |
+
+### Turning the order form on
+
+The form posts to `/api/plate-sale`, which relays to **Web3Forms**. One
+environment variable, no DNS, no domain verification:
+
+1. Go to <https://web3forms.com> and enter **mrjperk@gmail.com** as the
+   destination. The access key is emailed to that address.
+2. Put it in `.env.local` as `WEB3FORMS_ACCESS_KEY=…` for local dev.
+3. Add the same variable in the Netlify UI (Site settings → Environment
+   variables) for the deploy.
+
+> **Web3Forms mails to whichever address the key was created under.** There is
+> no `to` field to set. Changing the recipient means issuing a new key — not
+> editing the route.
+
+Until the key is set, the route answers `503` with a message telling the
+visitor to call instead, and writes the full order to the function log so
+nothing submitted during setup is lost.
+
+The route never trusts the browser's arithmetic. It re-derives item names,
+unit prices, the side allowance and the total from `lib/plate-sale.ts`; the
+browser only chooses ids and quantities. A honeypot field catches scripted
+posts.
+
+### The selection language
+
+Menu cards are toggle buttons, not checkboxes. Three states, and hover has to
+be distinguishable from chosen at a glance, so they use different colours:
+
+| State  | Edge | Ground     | Cast shadow |
+| ------ | ---- | ---------- | ----------- |
+| Rest   | ink  | white      | grey        |
+| Hover  | blue | white      | pale blue   |
+| Chosen | blue | pale blue  | **red**     |
+
+`aria-pressed` carries the same fact to a screen reader that the colour
+carries visually. The stepper is a **sibling** of the card button, never
+nested — a button inside a button is invalid, and the inner one becomes
+unreachable by keyboard.
+
+### Order rules
+
+Every plate includes `rules.includedSidesPerPlate` sides plus cornbread.
+Sides past that allowance bill at `rules.extraSidePrice`. A live region above
+the sides grid states the allowance as it changes, because that rule is a
+relationship between two sections rather than a property of any one item.
+
+### Checkerboard
+
+`.checker` / `.checker-thin` in `globals.css`, one painted
+`repeating-conic-gradient` rather than a grid of nodes. Square size and row
+count are set by **plain CSS custom properties in those rules**, not by
+Tailwind arbitrary-property classes on the element: Tailwind ships utilities
+inside `@layer utilities`, and unlayered rules outrank every layer, so a
+`[--check-sq:11px]` in a class list would silently lose.
 
 ## Deploy
 

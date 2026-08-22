@@ -45,6 +45,14 @@
   --card-foreground: #f7f6f4;
 
   --radius: 0px;
+
+  /* Plate Sale's blue family. Declared once here rather than inside the
+     concept block: no other concept references these, and @theme inline
+     needs them resolvable at the root or `text-blue` compiles to nothing
+     on the pages that never opt in. See [data-concept="platesale"]. */
+  --blue: #17347e;
+  --blue-mid: #7d95d6;
+  --blue-pale: #dce3f7;
 }
 
 /* ── CONCEPT 2 · MIDNIGHT PIT ─────────────────────────────────
@@ -172,6 +180,59 @@
   --card-foreground: #0b0b0c;
 }
 
+/* ── CONCEPT 5 · PLATE SALE ───────────────────────────────────
+   The flyer, elevated.
+
+   The printed flyer is cornflower check + royal blue + red on a
+   cold blue-white. Three moves take it from photocopy to press:
+
+   1. WARM THE STOCK. #faf8f4 instead of a blue-tinted white. A
+      cool blue on cool paper has nothing to push against; the
+      same blue on warm stock reads as ink laid on paper.
+   2. SINK THE BLUE. The display blue drops to a deep royal that
+      carries body copy at 11:1 — the flyer's brighter blue is a
+      heading colour only, and a page cannot be built from one.
+   3. HOLD THE RED. Red stays a punctuation colour: prices, the
+      script, the selected state. Never a surface, never a wash.
+
+   High Noon's lesson applies unchanged — NO GREY TEXT and NO
+   SOFT LIGHT. --muted-foreground here is blue-black ink at 13:1.
+   ─────────────────────────────────────────────────────────── */
+[data-concept="platesale"] {
+  --background: #faf8f4;
+  --foreground: #10141f;
+
+  --surface: #f4f0e8;
+  --surface-2: #ece7dc;
+  /* Cards lift to true white against the warm ground rather than
+     dropping to a darker grey. On paper stock, up reads as new. */
+  --elevated: #ffffff;
+
+  --border: #10141f;
+  --rule: #ddd7cb;
+
+  --muted: #f4f0e8;
+  --muted-foreground: #2a2e3a; /* 13.4:1 — ink with a blue cast, not grey */
+  --faint: #4e5464; /* 7.0:1 — small mono labels, still ink */
+
+  --red: #cc2028; /* 5.2:1 on the paper — usable for prices, not body */
+  --red-hot: #e0342b;
+  --red-deep: #8f1219;
+
+  --primary: #17347e;
+  --primary-foreground: #faf8f4;
+  --secondary: #f4f0e8;
+  --secondary-foreground: #10141f;
+  --accent: #dce3f7;
+  --accent-foreground: #10141f;
+  --destructive: #cc2028;
+  --destructive-foreground: #ffffff;
+  --input: #10141f;
+  --ring: #17347e;
+  --card: #ffffff;
+  --card-foreground: #10141f;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -198,12 +259,16 @@
   --color-ring: var(--ring);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-blue: var(--blue);
+  --color-blue-mid: var(--blue-mid);
+  --color-blue-pale: var(--blue-pale);
 
   --font-display: var(--font-antonio), "Antonio", sans-serif;
   --font-body: var(--font-spectral), "Spectral", serif;
   --font-slab: var(--font-ultra), "Ultra", serif;
   --font-grotesk: var(--font-archivo), "Archivo", sans-serif;
   --font-mono: var(--font-plex-mono), "IBM Plex Mono", monospace;
+  --font-script: var(--font-yellowtail), "Yellowtail", cursive;
 
   --radius-sm: 0px;
   --radius-md: 0px;
@@ -241,6 +306,9 @@
   }
   body:has([data-concept="highnoon"]) {
     background: #ffffff;
+  }
+  body:has([data-concept="platesale"]) {
+    background: #faf8f4;
   }
 }
 
@@ -297,6 +365,116 @@
     var(--foreground) 0 10px,
     transparent 10px 20px
   );
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PLATE SALE — MOTIFS
+   The flyer's whole identity is one graphic: a checkerboard band
+   top and bottom. Everything else on the page is type. Keep it
+   that way — the band is the only ornament, so it has to be
+   drawn properly rather than approximated with a border image.
+   ══════════════════════════════════════════════════════════════ */
+
+/* Two-tone check. One painted gradient with nothing behind it — the
+   alternative, a grid of divs, is 40+ nodes per band.
+
+   Square size and row count are plain CSS custom properties set by the
+   variant classes below, NOT by Tailwind arbitrary-property utilities on
+   the element. Tailwind ships its utilities inside `@layer utilities`,
+   and unlayered rules like this one outrank any layer, so a
+   `[--check-sq:11px]` in the class list would lose to a --check-sq
+   declared here. Same trap `.sun-ring` sidesteps with a var() fallback.
+
+   Height carries +4px for the 2px rules top and bottom, which box-sizing:
+   border-box would otherwise take out of the squares. */
+.checker {
+  --check-sq: 24px;
+  --check-rows: 2;
+  height: calc(var(--check-sq) * var(--check-rows));
+  background-image: repeating-conic-gradient(
+    var(--blue-mid) 0% 25%,
+    var(--blue-pale) 0% 50%
+  );
+  background-size: calc(var(--check-sq) * 2) calc(var(--check-sq) * 2);
+  /* The Y anchor MUST be `top`, never `center`. One tile is two squares
+     tall, so a band whose height is an ODD number of squares centres that
+     tile and renders a half-square slice at the top and bottom instead of
+     one whole row — which is exactly what made the strip under the nav
+     look squashed. Anchoring to the top always starts on a full row. */
+  background-position: center top;
+}
+
+@media (max-width: 639px) {
+  .checker {
+    --check-sq: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .checker {
+    --check-sq: 28px;
+  }
+}
+
+/* The strip under the fixed masthead. Smaller squares, but still TWO rows:
+   one row of alternating squares on paper does not read as a checkerboard
+   at all, it reads as a dashed line, because the pale square is nearly the
+   colour of the stock behind it. Check needs a row to alternate against.
+
+   EVERY --check-sq ON THIS PAGE MUST BE A MULTIPLE OF 4. Windows commonly
+   runs at 125% display scaling, and a square size that is not a multiple
+   of 4 lands on a half device-pixel there (10px x 1.25 = 12.5). The
+   browser then resamples the tile, shaving the top row and fringing every
+   edge — the band renders correctly at 100% and looks broken at 125%.
+   4 is the smallest step that stays whole at both 1.25x and 1.5x.
+
+   Declared after `.checker` so it wins on source order at equal
+   specificity. */
+.checker-strip {
+  --check-sq: 12px;
+  --check-rows: 2;
+}
+
+@media (max-width: 639px) {
+  .checker-strip {
+    --check-sq: 8px;
+  }
+}
+
+/* The countdown clock on very narrow screens.
+
+   Even FlipClock's smallest size is a fixed ~300px — eight 28px tiles plus
+   separators, each with a `min-w` so flex cannot shrink them. Below about
+   370px of viewport that is wider than the panel it sits in and the digits
+   run out of the frame. Scaling is the only lever: it does not reflow, and
+   the full-size layout box it leaves behind is empty, so nothing shifts.
+
+   Written here rather than as a `max-[369px]:scale-[0.75]` utility because
+   that variant generated no CSS at all under this Tailwind build. */
+@media (max-width: 369px) {
+  .clock-fit {
+    scale: 0.78;
+    transform-origin: top center;
+  }
+}
+
+/* Perforation between order-form panels. Reads as a tear-off ticket,
+   which is what a plate sale order is. */
+.perf {
+  background-image: radial-gradient(
+    circle at center,
+    var(--rule) 0 1.6px,
+    transparent 1.7px
+  );
+  background-size: 11px 100%;
+  background-repeat: repeat-x;
+}
+
+/* Blue-cast twin of .cast / .cast-red. Used on the selected state so
+   a chosen plate throws the same hard shadow the page already uses,
+   only in the concept's own ink. */
+.cast-blue {
+  box-shadow: 6px 6px 0 var(--blue);
 }
 
 /* ══════════════════════════════════════════════════════════════
